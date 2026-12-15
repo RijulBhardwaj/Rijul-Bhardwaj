@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/intro-hero-light.svg" />
+  <img width="100%" src="assets/intro-hero-dark.svg" alt="Rijul Bhardwaj, Forward Deployed AI Engineer: an animated pixel portrait and a name drawn in contribution squares" />
+</picture>
+
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Rijul%20Bhardwaj&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Forward%20Deployed%20AI%20Engineer&descSize=22&descAlignY=58" alt="Rijul Bhardwaj header" />
 
 <a href="https://github.com/RijulBhardwaj">
