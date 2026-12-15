@@ -4,9 +4,11 @@
 Usage:
     python3 scripts/build_intro.py path/to/photo.jpg assets/
 
-Writes four files into the output folder:
+Writes two files into the output folder:
     intro-hero-dark.svg   intro-hero-light.svg   (pixel portrait + name in contribution squares)
-    intro-about-dark.svg  intro-about-light.svg  (git log --graph style "about" section)
+
+Add --about to also write intro-about-dark.svg and intro-about-light.svg
+(a git log --graph style "about" panel, not used in the README by default).
 
 Everything is plain SVG with CSS animations, so GitHub renders it in a README
 with no hosting and no JavaScript. The photo works best on a plain light
@@ -293,12 +295,15 @@ def build_about(theme_name, seed=11):
 
 
 def main():
-    photo, outdir = Path(sys.argv[1]), Path(sys.argv[2])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    with_about = "--about" in sys.argv[1:]
+    photo, outdir = Path(args[0]), Path(args[1])
     outdir.mkdir(parents=True, exist_ok=True)
     grid, cells = portrait_cells(photo)
     for theme in THEMES:
         (outdir / f"intro-hero-{theme}.svg").write_text(build_hero(theme, grid, cells))
-        (outdir / f"intro-about-{theme}.svg").write_text(build_about(theme))
+        if with_about:
+            (outdir / f"intro-about-{theme}.svg").write_text(build_about(theme))
     print(f"portrait: {len(cells)} squares on a {grid}x{grid} grid")
     for f in sorted(outdir.glob("intro-*.svg")):
         print(f"{f.name}: {f.stat().st_size / 1024:.0f} KB")
