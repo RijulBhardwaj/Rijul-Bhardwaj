@@ -1,10 +1,10 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Rijul%20Bhardwaj&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Forward%20Deployed%20AI%20Engineer&descSize=22&descAlignY=58" alt="Rijul Bhardwaj header" />
-
-<a href="https://github.com/RijulBhardwaj">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=58A6FF&center=true&vCenter=true&width=720&height=50&lines=Forward+Deployed+AI+Engineer;LLM-as-a-Judge+and+evaluation+systems;Agentic+AI+with+Claude+Agent+SDK+and+MCP;RAG+and+hybrid+search;Quality+gates+for+AI-built+software" alt="Typing animation: Forward Deployed AI Engineer, LLM-as-a-Judge, Agentic AI with Claude Agent SDK and MCP, RAG" />
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/intro-hero-light.svg" />
+  <img width="100%" src="assets/intro-hero-dark.svg" alt="Rijul Bhardwaj, Forward Deployed AI Engineer: an animated pixel portrait and a name drawn in contribution squares" />
+</picture>
 
 <h3>🌐 <a href="https://personal-website.rijul-ec21.workers.dev">Portfolio</a></h3>
 
@@ -19,11 +19,23 @@
 
 ## About
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-about-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/intro-about-light.svg" />
+  <img width="100%" src="assets/intro-about-dark.svg" alt="About Rijul, written as a git log" />
+</picture>
+
+<details>
+<summary><b>Read it as text</b></summary>
+<br>
+
 - 🤖 AI Engineer at **Accion Labs** (Delivery unit), working as a forward-deployed engineer for an enterprise client.
 - 🧪 Building **LLM-as-a-Judge** evaluation, multi-agent orchestration (Claude Agent SDK, MCP) and a production-readiness assurance system: 5 evaluation lanes, 8 quality gates, 12 engineering dimensions.
 - 🔎 Building grounded AI with **RAG** and hybrid search, with measured results instead of guesses.
 - ☁️ Certified on AWS, Databricks and Snowflake.
 - 🏆 VibeCon 2026: Top 300 of 20,000+ applicants.
+
+</details>
 
 ## Tech stack
 
