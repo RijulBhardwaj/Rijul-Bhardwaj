@@ -42,6 +42,7 @@ THEMES = {
         "accent": "#ff3b30",
         "reds": ["#3d0f0d", "#6b1712", "#9e2118", "#d22c20", "#ff3b30", "#ff8278"],
         "invert_portrait": False,
+        "faint": "#2a1312",
     },
     "light": {
         "bg": "#ffffff", "panel": "#ffffff", "stroke": "#d0d7de",
@@ -49,6 +50,7 @@ THEMES = {
         "accent": "#d1242f",
         "reds": ["#ffd8d3", "#ffaba1", "#ff6b5c", "#e5372a", "#b81d14", "#7d120c"],
         "invert_portrait": True,  # dark hair stays dark on a white page
+        "faint": "#f7e3e0",
     },
 }
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
@@ -87,7 +89,7 @@ def portrait_cells(photo_path, grid=56):
 
     # work at 8x the grid size: find the background there, then pool down
     S = grid * 8
-    big = np.asarray(im.resize((S, S), Image.LANCZOS)).astype(float)
+    big = np.asarray(im.resize((S, S), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))).astype(float)
     lum_b = 0.299 * big[..., 0] + 0.587 * big[..., 1] + 0.114 * big[..., 2]
     sat_b = big.max(axis=2) - big.min(axis=2)
 
@@ -215,7 +217,7 @@ def build_hero(theme_name, grid, cells, seed=7):
             x = gx + col * c
             y = gy + row * c
             if (col, row) in lit:
-                lvl = rnd.choice([3, 4, 4, 5])
+                lvl = rnd.choice([4, 4, 5]) if theme_name == "light" else rnd.choice([3, 4, 4, 5])
                 delay = 1.7 + col * 0.045 + row * 0.012 + rnd.random() * 0.08
                 cls = "n tw" if rnd.random() < 0.18 else "n"
                 tw = f";animation-delay:{delay:.2f}s,{delay + rnd.random() * 4:.2f}s" if "tw" in cls else f";animation-delay:{delay:.2f}s"
@@ -223,7 +225,7 @@ def build_hero(theme_name, grid, cells, seed=7):
             else:
                 # empty contribution squares, a few with faint activity
                 roll = rnd.random()
-                fill = t["empty"] if roll > 0.12 else t["reds"][0 if roll > 0.04 else 1]
+                fill = t["empty"] if roll > 0.06 else t["faint"]
                 delay = 0.15 + col * 0.018 + rnd.random() * 0.25
                 a(f'<rect class="e" x="{x}" y="{y}" width="8" height="8" rx="2" fill="{fill}" '
                   f'style="animation-delay:{delay:.2f}s"/>')
